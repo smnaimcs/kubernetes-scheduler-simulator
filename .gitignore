@@ -6,6 +6,10 @@
 *.tgz
 *.tar
 *.log
+logs/
+local_lib/
+venv/
+workloads/
 
 # Python compiled files
 __pycache__

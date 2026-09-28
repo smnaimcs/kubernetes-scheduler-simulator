@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{E3 Baseline policy comparison across 5 random seeds (Mean $\pm$ Std).}
+\label{tab:baseline_results}
+\begin{tabular}{lrrr}\toprule
+Policy & Frag. Rate (\%) & Active Nodes & Latency (ms) \\\midrule
+  BestFit & 18.99 $\pm$ 0.84 & 339.2 $\pm$ 1.9 & 417.9 $\pm$ 10.6 \\
+  GPU-Packing & 5.41 $\pm$ 0.78 & 332.2 $\pm$ 4.3 & 346.3 $\pm$ 20.1 \\
+  DotProduct & 16.21 $\pm$ 1.07 & 317.4 $\pm$ 4.2 & 2165.0 $\pm$ 58.0 \\
+  default & 2.37 $\pm$ 0.56 & 456.0 $\pm$ 6.7 & 358.2 $\pm$ 5.8 \\
+  our_optimized & 46.89 $\pm$ 2.29 & 275.2 $\pm$ 5.6 & 484.4 $\pm$ 17.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
