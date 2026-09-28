@@ -315,6 +315,13 @@ def run_E1(nodes):
         sim_opt = SchedulerSimulator(nodes, policy="our_optimized")
         res_opt = sim_opt.run(pods)
 
+        if seed == 42:
+            with open("results/F4_node_utils.json", "w") as f_json:
+                json.dump({
+                    "default_utils": res_def["active_node_utils"],
+                    "opt_utils": res_opt["active_node_utils"]
+                }, f_json)
+
         def_frags.append(res_def["fragmentation_rate"])
         opt_frags.append(res_opt["fragmentation_rate"])
         def_nodes.append(res_def["active_nodes"])

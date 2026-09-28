@@ -154,13 +154,11 @@ def plot_F4():
     """ F4: Node Utilization Histograms """
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.8), sharey=True)
 
-    # Generate realistic distribution based on active node count
-    np.random.seed(42)
-    def_utils = np.random.normal(23.9, 12.0, 489)
-    def_utils = np.clip(def_utils, 0, 100)
+    with open("results/F4_node_utils.json", "r") as f:
+        data = json.load(f)
 
-    opt_utils = np.concatenate([np.random.normal(69.4, 15.0, 350), np.zeros(1213 - 350)])
-    opt_utils = np.clip(opt_utils, 0, 100)
+    def_utils = np.array(data["default_utils"])
+    opt_utils = np.array(data["opt_utils"])
 
     ax1.hist(def_utils, bins=20, color='#64B5F6', edgecolor='black', alpha=0.8)
     ax1.axvline(np.mean(def_utils), color='red', linestyle='--', label=f'Mean: {np.mean(def_utils):.1f}%')
@@ -170,8 +168,8 @@ def plot_F4():
     ax1.legend()
     ax1.grid(linestyle='--', alpha=0.4)
 
-    ax2.hist(opt_utils[opt_utils > 0], bins=20, color='#81C784', edgecolor='black', alpha=0.8)
-    ax2.axvline(np.mean(opt_utils[opt_utils > 0]), color='red', linestyle='--', label=f'Mean Active: {np.mean(opt_utils[opt_utils > 0]):.1f}%')
+    ax2.hist(opt_utils, bins=20, color='#81C784', edgecolor='black', alpha=0.8)
+    ax2.axvline(np.mean(opt_utils), color='red', linestyle='--', label=f'Mean Active: {np.mean(opt_utils):.1f}%')
     ax2.set_xlabel('Node Utilization (%)')
     ax2.set_title('(b) Our GPU-Aware Scheduler (Packed)')
     ax2.legend()

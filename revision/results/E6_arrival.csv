@@ -1,4 +1,4 @@
 pattern,default_frag,opt_frag,default_active_nodes,opt_active_nodes,default_latency_ms,opt_latency_ms
-uniform,1.93,44.04,467,277,356.3,508.7
-poisson,1.93,44.04,467,277,358.3,527.6
-bursty,1.93,44.04,467,277,419.7,490.1
+uniform,1.93,44.04,467,277,386.0,497.9
+poisson,1.93,44.04,467,277,371.4,493.6
+bursty,1.93,44.04,467,277,369.8,502.5
