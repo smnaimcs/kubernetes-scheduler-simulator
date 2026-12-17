@@ -53,6 +53,7 @@ type DescheduleConfig struct {
 }
 
 type TypicalPodsConfig struct {
+	ProbeFile              string  `json:"probeFile,omitempty"`
 	IsInvolvedCpuPods      bool    `json:"isInvolvedCpuPods,omitempty"`
 	PodPopularityThreshold int     `json:"podPopularityThreshold,omitempty"` // [0-100]
 	PodIncreaseStep        int     `json:"podIncreaseStep,omitempty"`

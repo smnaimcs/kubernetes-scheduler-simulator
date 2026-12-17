@@ -1,0 +1,6 @@
+variant,policy,name,fragmentation_rate,gpu_utilization,active_nodes,scheduling_latency_ms,frag_reduction_vs_a_pct,frag_reduction_vs_e_pct
+a,BP,Bin-packing alone,1.57,22.07,341,579.4,0.0,-190.74
+b,BP_LA,Bin-packing + look-ahead,1.57,22.07,341,575.837,0.0,-190.74
+c,BP_Tier,Bin-packing + tier-matching,1.61,21.17,307,736.769,-2.55,-198.15
+d,our_optimized,Full stack (proposed),3.61,20.27,208,820.402,-129.94,-568.52
+e,NaiveBP,Naive bin-packing baseline,0.54,22.07,344,304.549,65.61,0.0

@@ -1,0 +1,7 @@
+scheduler,diagnostic,pods_total,pods_scheduled,pods_rejected,pods_scheduled_pct,rejection_reason_primary,rej_no_gpu_fit,rej_no_cpu_fit,rej_no_mem_fit,rej_gpu_cpu_joint,rej_gpu_mem_joint,rej_gpu_cpu_mem_joint,rej_ceiling_hard,rej_score_zero,peak_gpu_util,mean_gpu_util,final_gpu_util,fragmentation_rate,stranded_free_gpus,empty_node_free_gpus,frag_stranded_over_capacity,saturation_degenerate,wall_clock_total_ms,per_pod_latency_ms,config
+proposed,baseline,8152,6609,1543,81.07,gpu_cpu_mem_joint,0,1,0,12,0,1530,0,0,93.83,56.81,93.83,88.51,339,44,5.46,False,5294.439,0.8011,{}
+FGD,baseline,8152,6938,1214,85.11,gpu_cpu_mem_joint,2,0,0,3,9,1200,0,0,99.44,57.86,99.44,100.0,35,0,0.56,True,3934.89,0.5672,{}
+BFE,baseline,8152,6925,1227,84.95,gpu_cpu_mem_joint,10,0,0,1,15,1201,0,0,99.23,57.82,99.23,100.0,48,0,0.77,True,3623.428,0.5232,{}
+default_kube,baseline,8152,7192,960,88.22,gpu_cpu_joint,49,0,0,911,0,0,0,0,99.18,55.69,99.18,31.37,16,35,0.26,False,5395.691,0.7502,{}
+proposed_D1_gpu_only_weights,D1,8152,6474,1678,79.42,gpu_cpu_mem_joint,0,1,0,14,0,1663,0,0,91.44,56.27,91.44,65.41,348,184,5.6,False,5326.597,0.8228,"{'w_gpu': 1.0, 'w_cpu': 0.0, 'w_mem': 0.0}"
+proposed_D2_no_tier,D2,8152,6609,1543,81.07,gpu_cpu_mem_joint,0,1,0,12,0,1530,0,0,93.83,56.81,93.83,88.51,339,44,5.46,False,4748.809,0.7185,{'disable_tier': True}

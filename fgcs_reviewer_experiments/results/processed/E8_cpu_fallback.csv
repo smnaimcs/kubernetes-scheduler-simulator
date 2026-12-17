@@ -1,0 +1,2 @@
+n_cpu_only_nodes,n_gpu_nodes,n_cpu_pods,cpu_pods_on_gpu_nodes,cpu_pods_on_gpu_pct,soft_bonus_cpu_only_node,implied_relative_penalty_on_gpu_node,fragmentation_rate,pods_scheduled_pct,note
+310,1213,600,112,18.67,1.5,0.6667,3.07,100.0,CPU pods prefer gpu_total==0 nodes via 1.5x soft bonus; overflow lands on GPU nodes.

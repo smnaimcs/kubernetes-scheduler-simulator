@@ -7,7 +7,9 @@ import (
 
 	v1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/runtime"
+	resourcehelper "k8s.io/kubectl/pkg/util/resource"
 	"k8s.io/kubernetes/pkg/scheduler/framework"
+	frameworkruntime "k8s.io/kubernetes/pkg/scheduler/framework/runtime"
 
 	simontype "github.com/hkust-adsl/kubernetes-scheduler-simulator/pkg/type"
 	gpushareutils "github.com/hkust-adsl/kubernetes-scheduler-simulator/pkg/type/open-gpu-share/utils"
@@ -180,14 +182,22 @@ Pre-computed constants (parameter justification, from Section 6 of paper)
 
 type TierBinPackingScorePlugin struct {
 	handle framework.Handle
+	cfg    RevisionTBPConfig
 }
 
 var _ framework.ScorePlugin = &TierBinPackingScorePlugin{}
 
-func NewTierBinPackingScorePlugin(_ runtime.Object, handle framework.Handle) (framework.Plugin, error) {
-	plugin := &TierBinPackingScorePlugin{
-		handle: handle,
+func NewTierBinPackingScorePlugin(configuration runtime.Object, handle framework.Handle) (framework.Plugin, error) {
+	cfg := LegacyRevisionConfig()
+	if configuration != nil {
+		if err := frameworkruntime.DecodeInto(configuration, &cfg); err != nil {
+			return nil, err
+		}
 	}
+	if err := cfg.Validate(); err != nil {
+		return nil, err
+	}
+	plugin := &TierBinPackingScorePlugin{handle: handle, cfg: cfg}
 	allocateGpuIdFunc[plugin.Name()] = allocateGpuIdBasedOnTierBinPacking
 	return plugin, nil
 }
@@ -204,7 +214,17 @@ func (plugin *TierBinPackingScorePlugin) Score(ctx context.Context, state *frame
 	nodeRes := *nodeResPtr
 	podRes := utils.GetPodResource(p)
 
-	score := calculateTierBinPackingScore(nodeRes, podRes)
+	var mem float64
+	if plugin.cfg.MemoryWeight > 0 {
+		ni, err := plugin.handle.SnapshotSharedLister().NodeInfos().Get(nodeName)
+		if err != nil || ni.Allocatable.Memory <= 0 {
+			return 0, framework.NewStatus(framework.Error, "missing memory capacity")
+		}
+		req, _ := resourcehelper.PodRequestsAndLimits(p)
+		mem = float64(ni.Requested.Memory+req.Memory().Value()) / float64(ni.Allocatable.Memory)
+	}
+	preference := p.Annotations["fgcs.example/soft-gpu-preference"]
+	score := configuredRevisionScore(nodeRes, podRes, plugin.cfg, mem, preference)
 	return score, framework.NewStatus(framework.Success)
 }
 

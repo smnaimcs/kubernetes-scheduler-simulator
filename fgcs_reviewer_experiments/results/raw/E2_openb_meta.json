@@ -1,0 +1,5 @@
+{
+  "n_tasks": 8152,
+  "source": "/home/smnaim/Research/kubernetes-scheduler-simulator/data/csv/openb_pod_list_default.csv",
+  "fix_a_note": "fragmentation_rate == frag_partial_over_free; at saturation empty_node_free_gpus==0 makes the ratio 100% for packing policies. Interpret with stranded_free_gpus and frag_stranded_over_capacity."
+}

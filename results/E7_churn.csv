@@ -1,0 +1,4 @@
+churn_rate_pct,initial_frag_rate,post_eviction_frag_rate,recovery_time_ms,final_frag_rate
+5,3.77,4.25,55.3,4.89
+10,3.77,4.62,54.5,4.94
+20,3.77,6.1,57.0,4.87

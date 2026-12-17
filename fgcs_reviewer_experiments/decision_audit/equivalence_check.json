@@ -1,0 +1,222 @@
+[
+  {
+    "seed": 42,
+    "policy": "our_optimized",
+    "decisions_identical": true,
+    "hash_ref": "4bea725d1fcae332",
+    "hash_audited": "4bea725d1fcae332",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 42,
+    "policy": "ZeroScore",
+    "decisions_identical": true,
+    "hash_ref": "f3240ed2936f8d48",
+    "hash_audited": "f3240ed2936f8d48",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 42,
+    "policy": "NaiveBP",
+    "decisions_identical": true,
+    "hash_ref": "830dc37579065c8d",
+    "hash_audited": "830dc37579065c8d",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 42,
+    "policy": "default",
+    "decisions_identical": true,
+    "hash_ref": "30ea4f3f229089f1",
+    "hash_audited": "30ea4f3f229089f1",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 7,
+    "policy": "our_optimized",
+    "decisions_identical": true,
+    "hash_ref": "bb4dea8fafce3093",
+    "hash_audited": "bb4dea8fafce3093",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 7,
+    "policy": "ZeroScore",
+    "decisions_identical": true,
+    "hash_ref": "104bfd0e66613467",
+    "hash_audited": "104bfd0e66613467",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 7,
+    "policy": "NaiveBP",
+    "decisions_identical": true,
+    "hash_ref": "81ada58f731258e7",
+    "hash_audited": "81ada58f731258e7",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 7,
+    "policy": "default",
+    "decisions_identical": true,
+    "hash_ref": "55de25b98a7328fe",
+    "hash_audited": "55de25b98a7328fe",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 123,
+    "policy": "our_optimized",
+    "decisions_identical": true,
+    "hash_ref": "94c9fe0023759423",
+    "hash_audited": "94c9fe0023759423",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 123,
+    "policy": "ZeroScore",
+    "decisions_identical": true,
+    "hash_ref": "5e6741d72512a7bd",
+    "hash_audited": "5e6741d72512a7bd",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 123,
+    "policy": "NaiveBP",
+    "decisions_identical": true,
+    "hash_ref": "ba6bedbe4ef32685",
+    "hash_audited": "ba6bedbe4ef32685",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 123,
+    "policy": "default",
+    "decisions_identical": true,
+    "hash_ref": "67d21905d3ff5224",
+    "hash_audited": "67d21905d3ff5224",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 2024,
+    "policy": "our_optimized",
+    "decisions_identical": true,
+    "hash_ref": "4f62e8e176491bb3",
+    "hash_audited": "4f62e8e176491bb3",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 2024,
+    "policy": "ZeroScore",
+    "decisions_identical": true,
+    "hash_ref": "18b17a0457cf66cb",
+    "hash_audited": "18b17a0457cf66cb",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 2024,
+    "policy": "NaiveBP",
+    "decisions_identical": true,
+    "hash_ref": "da9e4f9027edc01d",
+    "hash_audited": "da9e4f9027edc01d",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 2024,
+    "policy": "default",
+    "decisions_identical": true,
+    "hash_ref": "e054cfb368199655",
+    "hash_audited": "e054cfb368199655",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 999,
+    "policy": "our_optimized",
+    "decisions_identical": true,
+    "hash_ref": "90bfc46f130b57af",
+    "hash_audited": "90bfc46f130b57af",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 999,
+    "policy": "ZeroScore",
+    "decisions_identical": true,
+    "hash_ref": "c9d55c6e82d123ab",
+    "hash_audited": "c9d55c6e82d123ab",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 999,
+    "policy": "NaiveBP",
+    "decisions_identical": true,
+    "hash_ref": "ea67feaae4690fb5",
+    "hash_audited": "ea67feaae4690fb5",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  },
+  {
+    "seed": 999,
+    "policy": "default",
+    "decisions_identical": true,
+    "hash_ref": "f1c8a3081416a55c",
+    "hash_audited": "f1c8a3081416a55c",
+    "metric_diffs": [],
+    "score_recompute_mismatches": 0,
+    "argmax_mismatches": 0,
+    "PASS": true
+  }
+]

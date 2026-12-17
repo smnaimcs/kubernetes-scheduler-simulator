@@ -1,0 +1,13 @@
+workload,gpu_request,count,pct
+synthetic_500,0,45,9.0
+synthetic_500,1,157,31.4
+synthetic_500,2,111,22.2
+synthetic_500,4,126,25.2
+synthetic_500,8,61,12.2
+synthetic_500,other,0,0.0
+openb_8152,0,1088,13.35
+openb_8152,1,6989,85.73
+openb_8152,2,16,0.2
+openb_8152,4,15,0.18
+openb_8152,8,44,0.54
+openb_8152,other,0,0.0

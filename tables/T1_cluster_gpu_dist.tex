@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Alibaba OpenB GPU node distribution across 1,213 production nodes by GPU model, count, cluster share, GPUs per node, and primary use case.}
+\label{tab:cluster_nodes}
+\begin{tabular}{lrrrl}\toprule
+GPU Model & Nodes & Share (\%) & GPUs/Node & Primary Use Case \\\midrule
+G2 & 549 & 45.3 & 8 & Entry-level compute \\
+T4 & 404 & 33.3 & 4 & Inference-optimised \\
+P100 & 134 & 11.0 & 2 & Legacy training \\
+V100M16 & 55 & 4.5 & 4 & High-memory training \\
+G3 & 39 & 3.2 & 1 & Premium compute \\
+V100M32 & 30 & 2.5 & 8 & High-memory (32\,GB) \\
+A10 & 2 & 0.2 & 8 & Latest-gen ML accel. \\\midrule
+\textbf{Total} & \textbf{1,213} & \textbf{100.0} & -- & -- \\\bottomrule
+\end{tabular}
+\end{table}

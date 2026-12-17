@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Component-level comparison of default and optimised scheduling pipelines: filter behaviour, score components, ceiling enforcement, anti-fragmentation, and tie-breaking.}
+\label{tab:component_comp}
+\begin{tabular}{lll}\toprule
+Component & K8s Default & Optimised Scheduler \\\midrule
+Filter & NodeResourcesFit & Identical (Unchanged) \\
+Score: GPU & Ignored (count only) & Bin-pack + Tier multiplier ($0.50$) \\
+Score: CPU & LeastAllocated ($0.50$) & Bin-pack ($0.30$) + CPU node bonus \\
+Score: Mem & LeastAllocated ($0.50$) & Bin-pack ($0.20$) \\
+Ceiling & None & $\times 0.40$ penalty above 85\% \\
+Anti-frag & None & $\pm 5$--15\% on GPU remainder \\
+Select / Tie & Random tie-break & Deterministic lexicographic (node name) \\\bottomrule
+\end{tabular}
+\end{table}

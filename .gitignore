@@ -6,6 +6,10 @@
 *.tgz
 *.tar
 *.log
+logs/
+local_lib/
+venv/
+workloads/
 
 # Python compiled files
 __pycache__
@@ -14,3 +18,9 @@ __pycache__
 
 # binary
 bin/*bin/
+
+# FGCS reviewer experiments secrets
+fgcs_reviewer_experiments/.env
+fgcs_reviewer_experiments/logs/
+*.png
+!fgcs_reviewer_experiments/plots/.gitkeep

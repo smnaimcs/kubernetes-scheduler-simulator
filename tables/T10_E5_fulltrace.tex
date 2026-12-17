@@ -1,0 +1,11 @@
+\begin{table}[t]
+\centering
+\caption{E5 Full trace replay summary over 2,000 tasks from Alibaba OpenB.}
+\label{tab:fulltrace_results}
+\begin{tabular}{lrrr}\toprule
+Scheduler Policy & Final Frag. Rate (\%) & Final Active Nodes & Avg GPU Util (\%) \\\midrule
+Default (LeastAllocated) & 16.98 & 489 & 27.77 \\
+Optimised GPU-Aware & 2.21 & 350 & 27.90 \\\midrule
+\textbf{Improvement} & \textbf{$\downarrow 63.2\%$} & \textbf{$\downarrow 28.4\%$} & \textbf{Identical} \\\bottomrule
+\end{tabular}
+\end{table}

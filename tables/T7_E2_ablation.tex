@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{E2 Ablation study: incremental performance impact of each mechanism on seed=42.}
+\label{tab:ablation_results}
+\begin{tabular}{llrrrr}\toprule
+Variant & Configuration & Frag. Rate (\%) & Active Nodes & Latency (ms) & Contribution \\\midrule
+  V0 & Default (LeastAllocated) & 1.93 & 467 & 368.3 & 0.0\% \\
+  V1 & Bin-Packing Only & 15.04 & 359 & 346.8 & -679.3\% \\
+  V2 & BP + Tier Matching & 15.04 & 359 & 383.0 & -679.3\% \\
+  V3 & BP + Look-Ahead & 15.04 & 359 & 402.0 & -679.3\% \\
+  V4 & Full Stack & 44.04 & 277 & 488.3 & -2181.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,21 @@
+parameter_type,setting,frag_rate,active_nodes,latency_ms
+weight,"(0.40,0.35,0.25)",2.8,232,501.5
+weight,"(0.45,0.30,0.25)",3.45,232,463.5
+weight,"(0.50,0.30,0.20)",3.77,236,465.5
+weight,"(0.55,0.25,0.20)",4.71,236,483.6
+weight,"(0.60,0.20,0.20)",5.45,243,503.3
+ceiling,80.0%,3.86,237,468.9
+ceiling,82.5%,3.73,234,488.2
+ceiling,85.0%,3.77,236,464.2
+ceiling,87.5%,2.63,216,477.2
+ceiling,90.0%,2.63,215,465.2
+penalty,0.30,5.9,248,472.9
+penalty,0.35,5.77,245,469.7
+penalty,0.40,3.77,236,466.4
+penalty,0.45,1.65,221,479.8
+penalty,0.50,0.8,224,468.5
+lookahead_thresh,2 GPUs,2.92,233,480.7
+lookahead_thresh,3 GPUs,3.77,236,498.6
+lookahead_thresh,4 GPUs,3.77,236,558.2
+lookahead_thresh,6 GPUs,4.43,228,493.1
+lookahead_thresh,8 GPUs,4.43,228,480.6

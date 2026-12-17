@@ -1,0 +1,6 @@
+variant,name,fragmentation_rate,active_nodes,scheduling_time_ms,load_balance_score,pct_contribution
+V0,Default (LeastAllocated),44.53,467,330.3,26.34,0.0
+V1,Bin-Packing Only,1.55,331,321.7,18.07,96.52
+V2,BP + Tier Matching,1.55,331,397.0,18.07,96.52
+V3,BP + Look-Ahead,1.55,331,388.8,18.07,96.52
+V4,Full Stack,3.77,236,471.0,18.02,91.53

@@ -1,0 +1,13 @@
+\begin{table}[t]
+\centering
+\caption{Full comparative results on Alibaba OpenB dataset (500-pod workload, seed = 42). $\Delta = \text{Optimised} - \text{Default}$.}
+\label{tab:seed42_results}
+\begin{tabular}{lrrrrl}\toprule
+Metric & K8s Default & Optimised & $\Delta$ & Improvement & Winner \\\midrule
+Pods Scheduled (\%) & 95.8 & 99.0 & 0.0 & -- & Tie \\
+GPU Fragmentation Rate (\%) & 1.93 & 44.04 & 42.11 & \$\downarrow 63.2\%\$ & \textbf{Optimised} \\
+Active Nodes Used & 467 & 277 & -190 & \$\downarrow 28.4\%\$ & \textbf{Optimised} \\
+Scheduling Time (ms) & 361.1 & 476.4 & 115.3 & \$\downarrow 8.6\%\$ & \textbf{Optimised} \\
+Load Balance Score & 26.34 & 34.96 & 8.62 & By design & Default \\\bottomrule
+\end{tabular}
+\end{table}

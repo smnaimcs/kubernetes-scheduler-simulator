@@ -1,0 +1,15 @@
+eviction_pct,nodes_failed,arrival,lookahead_thresh,initial_frag,post_eviction_frag,peak_frag_after_failure,final_frag,time_to_restore_ms,n_hotspots_gt90,max_node_util,mean_node_util,experiment
+5,1,poisson,4,3.61,4.37,4.37,4.71,1.6,110,100.0,85.61,churn_sweep
+5,2,poisson,4,3.61,4.37,4.38,4.72,1.56,110,100.0,85.61,churn_sweep
+5,3,poisson,4,3.61,4.37,4.39,4.72,1.52,110,100.0,85.61,churn_sweep
+10,1,poisson,4,3.61,4.9,4.91,4.57,16.19,106,100.0,85.21,churn_sweep
+10,2,poisson,4,3.61,4.9,4.91,4.58,16.18,106,100.0,85.21,churn_sweep
+10,3,poisson,4,3.61,4.9,4.92,4.58,16.2,106,100.0,85.21,churn_sweep
+20,1,poisson,4,3.61,6.23,6.24,4.2,71.46,88,100.0,84.8,churn_sweep
+20,2,poisson,4,3.61,6.23,6.25,4.21,73.24,88,100.0,84.8,churn_sweep
+20,3,poisson,4,3.61,6.23,6.26,4.21,73.32,88,100.0,84.8,churn_sweep
+10,2,poisson,2,2.64,4.17,4.18,3.89,31.91,122,100.0,86.98,lookahead_thresh_2
+10,2,poisson,4,3.61,4.9,4.91,4.58,16.22,106,100.0,85.21,lookahead_thresh_4
+10,1,uniform,4,3.61,4.9,4.91,4.57,16.38,106,100.0,85.21,arrival_uniform
+10,1,poisson,4,3.61,4.9,4.91,4.57,16.23,106,100.0,85.21,arrival_poisson
+10,1,bursty,4,3.61,4.9,4.91,4.57,16.23,106,100.0,85.21,arrival_bursty

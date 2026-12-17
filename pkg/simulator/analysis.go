@@ -1,7 +1,9 @@
 package simulator
 
 import (
+	"encoding/json"
 	"math"
+	"os"
 	"sync"
 
 	log "github.com/sirupsen/logrus"
@@ -215,7 +217,17 @@ func (sim *Simulator) RecordNodeTotalResource(nodes []*corev1.Node) (int64, int6
 }
 
 func (sim *Simulator) SetTypicalPods() {
-	sim.typicalPods = utils.GetTypicalPods(sim.workloadPods, sim.customConfig.TypicalPodsConfig)
+	if path := sim.customConfig.TypicalPodsConfig.ProbeFile; path != "" {
+		raw, err := os.ReadFile(path)
+		if err != nil {
+			log.Fatalf("read frozen probe: %v", err)
+		}
+		if err := json.Unmarshal(raw, &sim.typicalPods); err != nil {
+			log.Fatalf("decode frozen probe: %v", err)
+		}
+	} else {
+		sim.typicalPods = utils.GetTypicalPods(sim.workloadPods, sim.customConfig.TypicalPodsConfig)
+	}
 	if sumRatio := utils.PodListRatioSum(sim.typicalPods); math.Abs(sumRatio-1) > 1e-3 {
 		log.Errorf("sim.SetTypicalPods: (%.4f != 1.0): %v\n", sumRatio, sim.typicalPods)
 	}

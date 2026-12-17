@@ -1,0 +1,6 @@
+baseline,frag_mean,frag_std,active_nodes_mean,active_nodes_std,latency_ms_mean,latency_ms_std
+BestFit,18.99,0.84,339.2,1.9,419.4,8.0
+GPU-Packing,5.41,0.78,332.2,4.3,363.4,39.5
+DotProduct,16.21,1.07,317.4,4.2,2127.0,52.1
+default,2.37,0.56,456.0,6.7,372.6,11.2
+our_optimized,46.89,2.29,275.2,5.6,484.6,12.4

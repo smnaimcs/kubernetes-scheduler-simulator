@@ -1,0 +1,11 @@
+seed,policy,fragmentation_rate,scheduling_latency_ms,gpu_utilization,node_consolidation,pods_scheduled_pct
+42,default,42.52,286.895,18.34,451,94.2
+42,our_optimized,3.61,566.134,20.27,208,97.2
+7,default,44.41,317.216,16.48,456,93.8
+7,our_optimized,2.78,589.31,19.06,199,97.8
+123,default,43.94,315.801,17.64,455,94.8
+123,our_optimized,3.39,591.198,20.22,216,98.8
+2024,default,42.47,258.977,17.06,447,91.8
+2024,our_optimized,2.51,546.963,19.77,199,96.0
+999,default,44.1,269.136,18.56,465,96.4
+999,our_optimized,2.3,575.324,20.24,208,99.0

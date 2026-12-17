@@ -1,0 +1,12 @@
+\begin{table}[t]
+\centering
+\caption{Look-ahead anti-fragmentation score adjustments by GPU remainder condition.}
+\label{tab:lookahead_rules}
+\begin{tabular}{lrl}\toprule
+Condition & Score Adj. & Rationale \\\midrule
+$r = 0$ (perfect fit) & $+15\%$ & No residual slot created \\
+$r \pmod 4 = 0$ & $+10\%$ & Clean multi-GPU chunk preserved \\
+$r \pmod 4 \neq 0$ & $-10\%$ & Prevents stranded 1--3 GPU slots \\
+Small pod, $\ge 4$ GPUs left & $+5\%$ & Preserves large-job capacity \\\bottomrule
+\end{tabular}
+\end{table}

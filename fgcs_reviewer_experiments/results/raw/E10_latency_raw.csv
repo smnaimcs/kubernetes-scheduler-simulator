@@ -1,0 +1,5 @@
+policy,n_pods,latency_p50_ms,latency_p95_ms,latency_p99_ms,latency_mean_ms,wall_clock_total_ms,label
+default,500,0.6107,1.1848,1.3022,0.5676,287.372,SIMULATION-ONLY (pure-Python score loop; not production kube-scheduler latency)
+our_optimized,500,1.2995,1.4886,1.5274,1.1257,565.876,SIMULATION-ONLY (pure-Python score loop; not production kube-scheduler latency)
+FGD,500,0.7138,0.8392,0.8709,0.6435,324.52,SIMULATION-ONLY (pure-Python score loop; not production kube-scheduler latency)
+BestFit,500,0.7556,0.9104,0.9525,0.6871,346.347,SIMULATION-ONLY (pure-Python score loop; not production kube-scheduler latency)
