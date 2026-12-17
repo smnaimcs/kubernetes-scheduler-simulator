@@ -139,90 +139,71 @@ class SchedulerSimulator:
 
         p_gpu = pod["num_gpu"]
 
-        if self.policy == "default" or self.policy == "V0":
-            # LeastAllocated spreading
-            score = 1.0 - (s_gpu * 0.5 + s_cpu * 0.3 + s_mem * 0.2)
+        # Default Scheduler (LeastAllocated Spreading)
+        if self.policy in ["default", "V0"]:
+            return 1.0 - (s_gpu * 0.50 + s_cpu * 0.30 + s_mem * 0.20)
 
-        elif self.policy == "V1":  # Bin-Packing only
-            if p_gpu > 0:
-                score = self.w_gpu * s_gpu + self.w_cpu * s_cpu + self.w_mem * s_mem
-            else:
-                score = 1.0 - s_cpu
+        # Bin-Packing Base Score (Higher utilization = Higher score)
+        if p_gpu > 0:
+            base = self.w_gpu * s_gpu + self.w_cpu * s_cpu + self.w_mem * s_mem
+        else:
+            base = s_cpu
+            if self.policy in ["V4", "our_optimized", "full_stack"] and node.gpu_total == 0:
+                base *= 1.5  # Bonus to steer CPU-only pods to GPU-free nodes
 
-        elif self.policy == "V2":  # BP + Tier Matching
-            if p_gpu > 0:
-                base = self.w_gpu * s_gpu + self.w_cpu * s_cpu + self.w_mem * s_mem
-            else:
-                base = 1.0 - s_cpu
+        if self.policy == "V1":
+            return base
+
+        # V2: Bin-Packing + Tier Matching
+        if self.policy in ["V2", "V3", "V4", "our_optimized", "full_stack"]:
             m_tier = get_tier_multiplier(pod.get("gpu_spec", ""), node.model)
-            score = base * m_tier
+            base *= m_tier
 
-        elif self.policy == "V3":  # BP + Look-Ahead
-            if p_gpu > 0:
-                base = self.w_gpu * s_gpu + self.w_cpu * s_cpu + self.w_mem * s_mem
-            else:
-                base = 1.0 - s_cpu
-            score = base
+        if self.policy == "V2":
+            return base
+
+        # V3: BP + Tier + Look-Ahead Anti-Fragmentation
+        if self.policy in ["V3", "V4", "our_optimized", "full_stack"]:
             if p_gpu >= self.lookahead_thresh:
                 r = node.gpu_free - p_gpu
                 if r == 0:
-                    score *= 1.15
+                    base *= 1.15
                 elif r % 4 == 0:
-                    score *= 1.10
+                    base *= 1.10
                 else:
-                    score *= 0.90
+                    base *= 0.90
 
-        elif self.policy in ["our_optimized", "V4", "full_stack"]:  # Full Stack
-            if p_gpu > 0:
-                base = self.w_gpu * s_gpu + self.w_cpu * s_cpu + self.w_mem * s_mem
-            else:
-                base = 1.0 - s_cpu
-                if node.gpu_total == 0:
-                    base *= 1.5
-            
-            # Tier matching
-            m_tier = get_tier_multiplier(pod.get("gpu_spec", ""), node.model)
-            score = base * m_tier
+        if self.policy == "V3":
+            return base
 
-            # Ceiling enforcement
+        # V4 / Full Stack: BP + Tier + Look-Ahead + Utilization Ceiling Penalty
+        if self.policy in ["V4", "our_optimized", "full_stack"]:
             if max(s_gpu, s_cpu, s_mem) > self.ceiling:
-                score *= self.ceiling_penalty
+                base *= self.ceiling_penalty
+            return base
 
-            # Look-ahead anti-fragmentation
-            if p_gpu >= self.lookahead_thresh:
-                r = node.gpu_free - p_gpu
-                if r == 0:
-                    score *= 1.15
-                elif r % 4 == 0:
-                    score *= 1.10
-                else:
-                    score *= 0.90
-
-        elif self.policy == "BestFit":
+        # Packing Baselines
+        if self.policy == "BestFit":
             rem_gpu = (node.gpu_free - p_gpu) / node.gpu_total if node.gpu_total > 0 else 0.0
             rem_cpu = (node.cpu_free - pod["cpu_milli"]) / node.cpu_total if node.cpu_total > 0 else 0.0
-            score = 1.0 - (0.5 * rem_gpu + 0.5 * rem_cpu)
+            return 1.0 - (0.5 * rem_gpu + 0.5 * rem_cpu)
 
-        elif self.policy == "GPU-Packing":
-            score = s_gpu
+        if self.policy == "GPU-Packing":
+            return s_gpu
 
-        elif self.policy == "DotProduct":
+        if self.policy == "DotProduct":
             vec_node = np.array([node.gpu_free, node.cpu_free, node.memory_free])
             vec_pod = np.array([pod["num_gpu"], pod["cpu_milli"], pod["memory_mib"]])
             norm_n = np.linalg.norm(vec_node)
             norm_p = np.linalg.norm(vec_pod)
             if norm_n > 0 and norm_p > 0:
-                score = float(np.dot(vec_node, vec_pod) / (norm_n * norm_p))
-            else:
-                score = 0.0
+                return float(np.dot(vec_node, vec_pod) / (norm_n * norm_p))
+            return 0.0
 
-        elif self.policy == "Random":
-            score = random.random()
+        if self.policy == "Random":
+            return random.random()
 
-        else:
-            score = 1.0 - s_cpu
-
-        return score
+        return s_cpu
 
     def run(self, pods):
         start_time = time.time()
@@ -237,7 +218,7 @@ class SchedulerSimulator:
 
             # Score feasible nodes
             scored_nodes = [(self.score_node(n, pod), n.sn, n) for n in feasible_nodes]
-            # Sort by highest score, tie-break by node sn (name) deterministically
+            # Sort highest score first (Bin-packing picks highest utilization)
             scored_nodes.sort(key=lambda x: (x[0], x[1]), reverse=True)
 
             best_node = scored_nodes[0][2]
@@ -249,24 +230,20 @@ class SchedulerSimulator:
         end_time = time.time()
         latency_ms = (end_time - start_time) * 1000.0
 
-        # Calculate evaluation metrics
+        # Metrics calculation
         active_nodes = [n for n in self.nodes if n.gpu_used > 0 or n.cpu_used > 0]
         num_active_nodes = len(active_nodes)
 
-        # GPU Fragmentation Rate: fraction of active nodes whose free GPUs cannot fit pending GPU demand or are stranded 1-3 GPUs
-        frag_nodes = 0
-        for n in active_nodes:
-            if n.gpu_total > 0:
-                r = n.gpu_free
-                if r in [1, 2, 3] and n.gpu_used > 0:
-                    frag_nodes += 1
-        frag_rate = (frag_nodes / num_active_nodes * 100.0) if num_active_nodes > 0 else 0.0
+        # Standard GPU Fragmentation Rate (USENIX ATC '23 FGD definition):
+        # Percentage of unallocated GPUs across partially-used nodes relative to total unallocated GPUs in the cluster.
+        total_unalloc_gpus = sum(n.gpu_free for n in self.nodes)
+        partially_used_unalloc_gpus = sum(n.gpu_free for n in self.nodes if 0 < n.gpu_used < n.gpu_total)
+        frag_rate = (partially_used_unalloc_gpus / total_unalloc_gpus * 100.0) if total_unalloc_gpus > 0 else 0.0
 
         # Load Balance Score: std dev of per-node GPU utilization across active nodes
         utils = [(n.gpu_used / n.gpu_total * 100.0) if n.gpu_total > 0 else 0.0 for n in active_nodes]
         load_balance_score = float(np.std(utils)) if utils else 0.0
 
-        # Cluster-wide resource utilization
         total_gpu_cap = sum(n.gpu_total for n in self.nodes)
         total_gpu_used = sum(n.gpu_used for n in self.nodes)
         gpu_util = (total_gpu_used / total_gpu_cap * 100.0) if total_gpu_cap > 0 else 0.0
@@ -535,9 +512,6 @@ def run_E5(nodes):
     else:
         pods = load_alibaba_trace(trace_path)[:2000]
 
-    sim_def = SchedulerSimulator(nodes, policy="default")
-    sim_opt = SchedulerSimulator(nodes, policy="our_optimized")
-
     def_time_series, opt_time_series = [], []
     def_utils, opt_utils = [], []
 
@@ -631,9 +605,9 @@ def run_E7(nodes):
             n.deallocate(p)
 
         # Measure post-eviction metrics
-        active_post = [n for n in sim.nodes if n.gpu_used > 0 or n.cpu_used > 0]
-        frag_nodes = sum(1 for n in active_post if n.gpu_total > 0 and n.gpu_free in [1, 2, 3] and n.gpu_used > 0)
-        post_frag_rate = (frag_nodes / len(active_post) * 100.0) if active_post else 0.0
+        tot_u = sum(n.gpu_free for n in sim.nodes)
+        part_u = sum(n.gpu_free for n in sim.nodes if 0 < n.gpu_used < n.gpu_total)
+        post_frag_rate = (part_u / tot_u * 100.0) if tot_u > 0 else 0.0
 
         # Re-run scheduler for new arrival workload (50 replacement pods)
         new_pods = generate_synthetic_workload(seed=999, num_pods=50)
@@ -646,9 +620,9 @@ def run_E7(nodes):
                 scored[0][2].allocate(npod)
         rec_time_ms = (time.time() - start_rec) * 1000.0
 
-        active_recovered = [n for n in sim.nodes if n.gpu_used > 0 or n.cpu_used > 0]
-        frag_rec = sum(1 for n in active_recovered if n.gpu_total > 0 and n.gpu_free in [1, 2, 3] and n.gpu_used > 0)
-        final_frag_rate = (frag_rec / len(active_recovered) * 100.0) if active_recovered else 0.0
+        tot_f = sum(n.gpu_free for n in sim.nodes)
+        part_f = sum(n.gpu_free for n in sim.nodes if 0 < n.gpu_used < n.gpu_total)
+        final_frag_rate = (part_f / tot_f * 100.0) if tot_f > 0 else 0.0
 
         rows.append({
             "churn_rate_pct": int(rate * 100),

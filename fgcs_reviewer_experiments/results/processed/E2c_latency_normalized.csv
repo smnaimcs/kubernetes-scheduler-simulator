@@ -1,0 +1,9 @@
+suite,scheduler,n_pods_total,pods_scheduled,pods_rejected,wall_clock_total_ms,per_pod_latency_ms_over_scheduled,per_pod_latency_ms_over_attempts,latency_p50_ms,latency_p95_ms,latency_p99_ms,gpu_utilization,note
+E2_OpenB,proposed,8152,6609,1543,5722.31,0.8658,0.702,0.6157,1.5723,1.9412,93.83,SIMULATION-ONLY; per_pod_over_scheduled = wall / pods_scheduled
+E2_OpenB,FGD,8152,6938,1214,4048.73,0.5836,0.4967,0.4554,1.007,1.0917,99.44,SIMULATION-ONLY; per_pod_over_scheduled = wall / pods_scheduled
+E2_OpenB,BFE,8152,6925,1227,3775.998,0.5453,0.4632,0.4165,0.9083,1.1179,99.23,SIMULATION-ONLY; per_pod_over_scheduled = wall / pods_scheduled
+E2_OpenB,default_kube,8152,7192,960,5456.43,0.7587,0.6693,0.7517,0.8989,1.1113,99.18,SIMULATION-ONLY; per_pod_over_scheduled = wall / pods_scheduled
+E10_synthetic_seed42,default,500,471,29,393.365,0.8352,0.7867,0.8361,1.0843,1.4547,18.34,SIMULATION-ONLY; per_pod_over_scheduled = wall / pods_scheduled
+E10_synthetic_seed42,our_optimized,500,486,14,730.434,1.503,1.4609,1.6014,2.0884,2.5034,20.27,SIMULATION-ONLY; per_pod_over_scheduled = wall / pods_scheduled
+E10_synthetic_seed42,FGD,500,500,0,440.715,0.8814,0.8814,0.9529,1.2341,1.4448,22.07,SIMULATION-ONLY; per_pod_over_scheduled = wall / pods_scheduled
+E10_synthetic_seed42,BestFit,500,500,0,411.446,0.8229,0.8229,0.9161,1.0901,1.1191,22.07,SIMULATION-ONLY; per_pod_over_scheduled = wall / pods_scheduled

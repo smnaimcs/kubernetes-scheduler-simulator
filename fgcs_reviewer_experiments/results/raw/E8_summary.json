@@ -1,0 +1,11 @@
+{
+  "n_cpu_only_nodes": 310,
+  "n_gpu_nodes": 1213,
+  "n_cpu_pods": 600,
+  "cpu_pods_on_gpu_nodes": 112,
+  "cpu_pods_on_gpu_pct": 18.67,
+  "soft_bonus_cpu_only_node": 1.5,
+  "implied_relative_penalty_on_gpu_node": 0.6667,
+  "fragmentation_rate": 3.07,
+  "pods_scheduled_pct": 100.0
+}

@@ -1,0 +1,16 @@
+seed,proposed,other,first_selection_divergence_i,first_admission_divergence_i,admitted_by_other_rejected_by_proposed,admitted_by_proposed_rejected_by_other,same_state_disagreement_rate_pct
+42,our_optimized,ZeroScore,0,310,14,0,84.57
+42,our_optimized,NaiveBP,0,310,14,0,92.39
+42,our_optimized,default,0,63,0,15,79.84
+7,our_optimized,ZeroScore,0,340,11,0,83.23
+7,our_optimized,NaiveBP,1,340,11,0,92.02
+7,our_optimized,default,0,45,0,20,84.87
+123,our_optimized,ZeroScore,0,308,6,0,83.6
+123,our_optimized,NaiveBP,3,308,6,0,90.89
+123,our_optimized,default,0,90,0,20,83.2
+2024,our_optimized,ZeroScore,0,282,20,0,84.79
+2024,our_optimized,NaiveBP,1,282,20,0,92.5
+2024,our_optimized,default,0,42,0,21,82.5
+999,our_optimized,ZeroScore,0,389,5,0,85.66
+999,our_optimized,NaiveBP,0,389,5,0,92.93
+999,our_optimized,default,0,50,0,13,85.45

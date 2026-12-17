@@ -18,3 +18,9 @@ __pycache__
 
 # binary
 bin/*bin/
+
+# FGCS reviewer experiments secrets
+fgcs_reviewer_experiments/.env
+fgcs_reviewer_experiments/logs/
+*.png
+!fgcs_reviewer_experiments/plots/.gitkeep

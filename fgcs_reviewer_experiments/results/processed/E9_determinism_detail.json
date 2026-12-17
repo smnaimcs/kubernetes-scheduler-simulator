@@ -1,0 +1,97 @@
+{
+  "repeated_runs": [
+    {
+      "seed": 42,
+      "run_id": 1,
+      "node_order": "asc",
+      "decisions_hash": "4bea725d1fcae332",
+      "fragmentation_rate": 3.61,
+      "active_nodes": 208,
+      "n_decisions": 486,
+      "placement_fingerprint": "syn-pod-0000->openb-node-0997|syn-pod-0001->openb-node-0997|syn-pod-0002->openb-node-0937|syn-pod-0003->openb-node-1170|syn-pod-0004->openb-node-0937|syn-pod-0005->openb-node-1170|syn-pod-0006->openb-node-1170|syn-pod-0007->openb-node-1170|syn-pod-0008->openb-node-1166|syn-pod-0009->openb-node-1170|syn-pod-0010->openb-node-0905|syn-pod-0011->openb-node-1131|syn-pod-0012->openb-node-1131|syn-pod-0013->openb-node-0852|syn-pod-0014->openb-node-0905|syn-pod-0015->openb-node-0852|syn-pod-0016->openb-node-0997|syn-pod-0017->openb-node-1081|syn-pod-0018->openb-node-0845|syn-pod-0019->openb-node-1078",
+      "pair_identical": true,
+      "compare_to_run": 2
+    },
+    {
+      "seed": 42,
+      "run_id": 2,
+      "node_order": "asc",
+      "decisions_hash": "4bea725d1fcae332",
+      "fragmentation_rate": 3.61,
+      "active_nodes": 208,
+      "n_decisions": 486,
+      "placement_fingerprint": "syn-pod-0000->openb-node-0997|syn-pod-0001->openb-node-0997|syn-pod-0002->openb-node-0937|syn-pod-0003->openb-node-1170|syn-pod-0004->openb-node-0937|syn-pod-0005->openb-node-1170|syn-pod-0006->openb-node-1170|syn-pod-0007->openb-node-1170|syn-pod-0008->openb-node-1166|syn-pod-0009->openb-node-1170|syn-pod-0010->openb-node-0905|syn-pod-0011->openb-node-1131|syn-pod-0012->openb-node-1131|syn-pod-0013->openb-node-0852|syn-pod-0014->openb-node-0905|syn-pod-0015->openb-node-0852|syn-pod-0016->openb-node-0997|syn-pod-0017->openb-node-1081|syn-pod-0018->openb-node-0845|syn-pod-0019->openb-node-1078",
+      "pair_identical": true,
+      "compare_to_run": 1
+    },
+    {
+      "seed": 7,
+      "run_id": 1,
+      "node_order": "asc",
+      "decisions_hash": "bb4dea8fafce3093",
+      "fragmentation_rate": 2.78,
+      "active_nodes": 199,
+      "n_decisions": 489,
+      "placement_fingerprint": "syn-pod-0000->openb-node-1168|syn-pod-0001->openb-node-1081|syn-pod-0002->openb-node-1212|syn-pod-0003->openb-node-1033|syn-pod-0004->openb-node-1170|syn-pod-0005->openb-node-1146|syn-pod-0006->openb-node-1166|syn-pod-0007->openb-node-0997|syn-pod-0008->openb-node-0845|syn-pod-0009->openb-node-0845|syn-pod-0010->openb-node-0997|syn-pod-0011->openb-node-1137|syn-pod-0012->openb-node-0673|syn-pod-0013->openb-node-1137|syn-pod-0014->openb-node-0937|syn-pod-0015->openb-node-1212|syn-pod-0016->openb-node-1013|syn-pod-0017->openb-node-0996|syn-pod-0018->openb-node-0673|syn-pod-0019->openb-node-0845",
+      "pair_identical": true,
+      "compare_to_run": 2
+    },
+    {
+      "seed": 7,
+      "run_id": 2,
+      "node_order": "asc",
+      "decisions_hash": "bb4dea8fafce3093",
+      "fragmentation_rate": 2.78,
+      "active_nodes": 199,
+      "n_decisions": 489,
+      "placement_fingerprint": "syn-pod-0000->openb-node-1168|syn-pod-0001->openb-node-1081|syn-pod-0002->openb-node-1212|syn-pod-0003->openb-node-1033|syn-pod-0004->openb-node-1170|syn-pod-0005->openb-node-1146|syn-pod-0006->openb-node-1166|syn-pod-0007->openb-node-0997|syn-pod-0008->openb-node-0845|syn-pod-0009->openb-node-0845|syn-pod-0010->openb-node-0997|syn-pod-0011->openb-node-1137|syn-pod-0012->openb-node-0673|syn-pod-0013->openb-node-1137|syn-pod-0014->openb-node-0937|syn-pod-0015->openb-node-1212|syn-pod-0016->openb-node-1013|syn-pod-0017->openb-node-0996|syn-pod-0018->openb-node-0673|syn-pod-0019->openb-node-0845",
+      "pair_identical": true,
+      "compare_to_run": 1
+    },
+    {
+      "seed": 123,
+      "run_id": 1,
+      "node_order": "asc",
+      "decisions_hash": "94c9fe0023759423",
+      "fragmentation_rate": 3.39,
+      "active_nodes": 216,
+      "n_decisions": 494,
+      "placement_fingerprint": "syn-pod-0000->openb-node-1168|syn-pod-0001->openb-node-1168|syn-pod-0002->openb-node-1141|syn-pod-0003->openb-node-0997|syn-pod-0004->openb-node-1078|syn-pod-0005->openb-node-0997|syn-pod-0006->openb-node-1170|syn-pod-0007->openb-node-1050|syn-pod-0008->openb-node-1166|syn-pod-0009->openb-node-0986|syn-pod-0010->openb-node-0986|syn-pod-0011->openb-node-1131|syn-pod-0012->openb-node-1170|syn-pod-0013->openb-node-1170|syn-pod-0014->openb-node-0673|syn-pod-0015->openb-node-1131|syn-pod-0016->openb-node-0673|syn-pod-0017->openb-node-1045|syn-pod-0018->openb-node-1141|syn-pod-0019->openb-node-1137",
+      "pair_identical": true,
+      "compare_to_run": 2
+    },
+    {
+      "seed": 123,
+      "run_id": 2,
+      "node_order": "asc",
+      "decisions_hash": "94c9fe0023759423",
+      "fragmentation_rate": 3.39,
+      "active_nodes": 216,
+      "n_decisions": 494,
+      "placement_fingerprint": "syn-pod-0000->openb-node-1168|syn-pod-0001->openb-node-1168|syn-pod-0002->openb-node-1141|syn-pod-0003->openb-node-0997|syn-pod-0004->openb-node-1078|syn-pod-0005->openb-node-0997|syn-pod-0006->openb-node-1170|syn-pod-0007->openb-node-1050|syn-pod-0008->openb-node-1166|syn-pod-0009->openb-node-0986|syn-pod-0010->openb-node-0986|syn-pod-0011->openb-node-1131|syn-pod-0012->openb-node-1170|syn-pod-0013->openb-node-1170|syn-pod-0014->openb-node-0673|syn-pod-0015->openb-node-1131|syn-pod-0016->openb-node-0673|syn-pod-0017->openb-node-1045|syn-pod-0018->openb-node-1141|syn-pod-0019->openb-node-1137",
+      "pair_identical": true,
+      "compare_to_run": 1
+    }
+  ],
+  "ordering_effect": [
+    {
+      "seed": 42,
+      "identical_placements": true,
+      "l1_placement_diff": 0,
+      "nodes_used_asc": 208,
+      "nodes_used_desc": 208,
+      "frag_asc": 3.61,
+      "frag_desc": 3.61
+    },
+    {
+      "seed": 2024,
+      "identical_placements": true,
+      "l1_placement_diff": 0,
+      "nodes_used_asc": 199,
+      "nodes_used_desc": 199,
+      "frag_asc": 2.51,
+      "frag_desc": 2.51
+    }
+  ],
+  "note": "Tie-breaks use (score, node.sn) descending; identical seeds yield bit-identical decisions when node order is fixed."
+}

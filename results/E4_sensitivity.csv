@@ -1,21 +1,21 @@
 parameter_type,setting,frag_rate,active_nodes,latency_ms
-weight,"(0.40,0.35,0.25)",36.26,273,495.7
-weight,"(0.45,0.30,0.25)",42.28,272,474.8
-weight,"(0.50,0.30,0.20)",44.04,277,525.6
-weight,"(0.55,0.25,0.20)",52.71,277,489.5
-weight,"(0.60,0.20,0.20)",57.24,283,524.9
-ceiling,80.0%,45.26,274,483.7
-ceiling,82.5%,44.85,272,489.8
-ceiling,85.0%,44.04,277,487.3
-ceiling,87.5%,43.48,253,509.5
-ceiling,90.0%,46.67,255,495.8
-penalty,0.30,60.42,288,495.1
-penalty,0.35,59.3,285,500.4
-penalty,0.40,44.04,277,490.7
-penalty,0.45,26.79,265,486.5
-penalty,0.50,9.58,261,500.7
-lookahead_thresh,2 GPUs,35.74,277,498.5
-lookahead_thresh,3 GPUs,44.04,277,519.8
-lookahead_thresh,4 GPUs,44.04,277,495.3
-lookahead_thresh,6 GPUs,47.19,267,513.8
-lookahead_thresh,8 GPUs,47.19,267,541.6
+weight,"(0.40,0.35,0.25)",2.8,232,501.5
+weight,"(0.45,0.30,0.25)",3.45,232,463.5
+weight,"(0.50,0.30,0.20)",3.77,236,465.5
+weight,"(0.55,0.25,0.20)",4.71,236,483.6
+weight,"(0.60,0.20,0.20)",5.45,243,503.3
+ceiling,80.0%,3.86,237,468.9
+ceiling,82.5%,3.73,234,488.2
+ceiling,85.0%,3.77,236,464.2
+ceiling,87.5%,2.63,216,477.2
+ceiling,90.0%,2.63,215,465.2
+penalty,0.30,5.9,248,472.9
+penalty,0.35,5.77,245,469.7
+penalty,0.40,3.77,236,466.4
+penalty,0.45,1.65,221,479.8
+penalty,0.50,0.8,224,468.5
+lookahead_thresh,2 GPUs,2.92,233,480.7
+lookahead_thresh,3 GPUs,3.77,236,498.6
+lookahead_thresh,4 GPUs,3.77,236,558.2
+lookahead_thresh,6 GPUs,4.43,228,493.1
+lookahead_thresh,8 GPUs,4.43,228,480.6

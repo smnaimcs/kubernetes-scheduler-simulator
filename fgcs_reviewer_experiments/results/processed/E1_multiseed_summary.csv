@@ -1,0 +1,3 @@
+policy,n_seeds,frag_mean,frag_std,latency_ms_mean,latency_ms_std,gpu_util_mean,gpu_util_std,active_nodes_mean,active_nodes_std
+default,5,43.488,0.8249,289.605,23.7192,17.616,0.7766,454.8,6.0133
+our_optimized,5,2.918,0.5038,573.7858,16.2761,19.912,0.464,206.0,6.4187

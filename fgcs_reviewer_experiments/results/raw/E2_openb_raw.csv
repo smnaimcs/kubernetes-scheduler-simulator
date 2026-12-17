@@ -1,0 +1,5 @@
+scheduler,n_tasks,fragmentation_rate,frag_partial_over_free,stranded_free_gpus,empty_node_free_gpus,total_free_gpus,frag_stranded_over_capacity,saturation_degenerate,gpu_utilization,active_nodes,scheduling_latency_ms,pods_scheduled_pct,gpu_pods_scheduled_pct,load_balance_score
+proposed,8152,88.51,88.51,339,44,383,5.46,False,93.83,1213,5748.111,81.07,78.16,14.5
+FGD,8152,100.0,100.0,35,0,35,0.56,True,99.44,1213,4109.426,85.11,82.81,5.18
+BFE,8152,100.0,100.0,48,0,48,0.77,True,99.23,1213,3861.59,84.95,82.63,7.24
+default_kube,8152,31.37,31.37,16,35,51,0.26,False,99.18,1213,5707.074,88.22,86.41,15.13
