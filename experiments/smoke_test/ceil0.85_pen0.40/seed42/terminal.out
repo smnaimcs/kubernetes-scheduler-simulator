@@ -1,0 +1,10 @@
+ExpDir: experiments/smoke_test/ceil0.85_pen0.40/seed42
+    cc: experiments/smoke_test/ceil0.85_pen0.40/seed42/cc_owdefault_dr0.0_tn0.1_ts42_if1.0_mdaa3c.yaml
+    sc: experiments/smoke_test/ceil0.85_pen0.40/seed42/sc_TBP1000_deshare_gsTierBinPackingScore_mdd47f.yaml
+    Ex: ./bin/simon apply --extended-resources "gpu" -f experiments/smoke_test/ceil0.85_pen0.40/seed42/cc_owdefault_dr0.0_tn0.1_ts42_if1.0_mdaa3c.yaml --default-scheduler-config experiments/smoke_test/ceil0.85_pen0.40/seed42/sc_TBP1000_deshare_gsTierBinPackingScore_mdd47f.yaml
+    >>: experiments/smoke_test/ceil0.85_pen0.40/seed42/log-cc_owdefault_dr0.0_tn0.1_ts42_if1.0_mdaa3c.yaml-sc_TBP1000_deshare_gsTierBinPackingScore_mdd47f.yaml.log 
+
+Failed pods: /home/smnaim/rev2/kubernetes-scheduler-simulator/experiments/smoke_test/ceil0.85_pen0.40/seed42/analysis_fail.out
+Log grep: /home/smnaim/rev2/kubernetes-scheduler-simulator/experiments/smoke_test/ceil0.85_pen0.40/seed42/analysis_grep.out
+In:  /home/smnaim/rev2/kubernetes-scheduler-simulator/experiments/smoke_test/ceil0.85_pen0.40/seed42 
+Out: /home/smnaim/rev2/kubernetes-scheduler-simulator/experiments/smoke_test/ceil0.85_pen0.40/seed42/analysis.csv

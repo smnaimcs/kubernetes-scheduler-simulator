@@ -59,3 +59,8 @@ type OpenGpuSharePluginCfg struct {
 
 	GpuSelMethod GpuSelMethod `json:"gpuSelMethod,omitempty"`
 }
+
+type TierBinPackingPluginCfg struct {
+    UtilCeiling    float64 `json:"utilCeiling,omitempty"`
+    CeilingPenalty float64 `json:"ceilingPenalty,omitempty"`
+}

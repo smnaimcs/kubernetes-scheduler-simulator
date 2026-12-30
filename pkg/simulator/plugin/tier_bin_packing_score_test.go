@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	simontype "github.com/hkust-adsl/kubernetes-scheduler-simulator/pkg/type"
+	gpushareutils "github.com/hkust-adsl/kubernetes-scheduler-simulator/pkg/type/open-gpu-share/utils"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -24,7 +25,7 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliGpu:  1000,
 			GpuType:   "V100M16",
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(39), score)
 	})
 
@@ -50,7 +51,7 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliGpu:  1000,
 			GpuType:   "T4",
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(25), score)
 	})
 
@@ -75,7 +76,7 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliGpu:  1000,
 			GpuType:   "A10",
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(8), score)
 	})
 
@@ -93,7 +94,7 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliCpu:  6500,
 			GpuNumber: 0,
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(15), score)
 	})
 
@@ -111,7 +112,7 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliCpu:  6600,
 			GpuNumber: 0,
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(6), score)
 	})
 
@@ -131,7 +132,7 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliGpu:  1000,
 			GpuType:   "V100M16",
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(27), score)
 	})
 
@@ -153,7 +154,7 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliGpu:  1000,
 			GpuType:   "V100M16",
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(32), score)
 	})
 
@@ -175,7 +176,7 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliGpu:  1000,
 			GpuType:   "V100M16",
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(43), score)
 	})
 
@@ -197,7 +198,7 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliGpu:  1000,
 			GpuType:   "V100M16",
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(32), score)
 	})
 
@@ -219,7 +220,7 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliGpu:  1000,
 			GpuType:   "V100M16",
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(39), score)
 	})
 
@@ -241,7 +242,39 @@ func TestCalculateTierBinPackingScore(t *testing.T) {
 			MilliGpu:  1000,
 			GpuType:   "V100M16",
 		}
-		score := calculateTierBinPackingScore(nodeRes, podRes)
+		score := calculateTierBinPackingScore(nodeRes, podRes, simontype.TierBinPackingPluginCfg{UtilCeiling: 0.85, CeilingPenalty: 0.40})
 		assert.Equal(t, int64(34), score)
 	})
+}
+
+func TestAllocateGpuIdBasedOnTierBinPacking(t *testing.T) {
+	// No fully-idle GPU, but a partially-free GPU with enough capacity for a share-GPU pod.
+	nodeRes := simontype.NodeResource{
+		NodeName:         "gpu-node-fragmented",
+		MilliCpuCapacity: 10000,
+		MilliCpuLeft:     10000,
+		GpuNumber:        3,
+		MilliGpuLeftList: []int64{200, 500, 300},
+	}
+	sharePod := simontype.PodResource{
+		MilliCpu:  1000,
+		GpuNumber: 1,
+		MilliGpu:  250,
+	}
+
+	var gpuId string
+	assert.NotPanics(t, func() {
+		gpuId = allocateGpuIdBasedOnTierBinPacking(nodeRes, sharePod, simontype.GpuPluginCfg{}, nil)
+	})
+	// Best fit: smallest sufficient milliGpuLeft (300 >= 250).
+	assert.Equal(t, "2", gpuId)
+
+	// Whole-GPU pods must still go through AllocateExclusiveGpuId and panic when no idle GPU exists.
+	wholePod := simontype.PodResource{MilliCpu: 1000, GpuNumber: 1, MilliGpu: gpushareutils.MILLI}
+	assert.PanicsWithValue(t, "there is no enough exclusive gpu to serve pod, should not happen", func() {
+		allocateGpuIdBasedOnTierBinPacking(nodeRes, wholePod, simontype.GpuPluginCfg{}, nil)
+	})
+
+	nodeRes.MilliGpuLeftList = []int64{200, 500, gpushareutils.MILLI}
+	assert.Equal(t, "2", allocateGpuIdBasedOnTierBinPacking(nodeRes, wholePod, simontype.GpuPluginCfg{}, nil))
 }

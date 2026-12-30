@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"strconv"
 
 	v1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/runtime"
-	resourcehelper "k8s.io/kubectl/pkg/util/resource"
 	"k8s.io/kubernetes/pkg/scheduler/framework"
 	frameworkruntime "k8s.io/kubernetes/pkg/scheduler/framework/runtime"
 
@@ -180,141 +180,148 @@ Pre-computed constants (parameter justification, from Section 6 of paper)
 =============================================================================
 */
 
-type TierBinPackingScorePlugin struct {
-	handle framework.Handle
-	cfg    RevisionTBPConfig
-}
 
-var _ framework.ScorePlugin = &TierBinPackingScorePlugin{}
 
-func NewTierBinPackingScorePlugin(configuration runtime.Object, handle framework.Handle) (framework.Plugin, error) {
-	cfg := LegacyRevisionConfig()
-	if configuration != nil {
-		if err := frameworkruntime.DecodeInto(configuration, &cfg); err != nil {
-			return nil, err
-		}
-	}
-	if err := cfg.Validate(); err != nil {
-		return nil, err
-	}
-	plugin := &TierBinPackingScorePlugin{handle: handle, cfg: cfg}
-	allocateGpuIdFunc[plugin.Name()] = allocateGpuIdBasedOnTierBinPacking
-	return plugin, nil
-}
-
-func (plugin *TierBinPackingScorePlugin) Name() string {
-	return simontype.TierBinPackingScorePluginName
-}
-
-func (plugin *TierBinPackingScorePlugin) Score(ctx context.Context, state *framework.CycleState, p *v1.Pod, nodeName string) (int64, *framework.Status) {
-	nodeResPtr := utils.GetNodeResourceViaHandleAndName(plugin.handle, nodeName)
-	if nodeResPtr == nil {
-		return framework.MinNodeScore, framework.NewStatus(framework.Error, fmt.Sprintf("failed to get nodeRes(%s)\n", nodeName))
-	}
-	nodeRes := *nodeResPtr
-	podRes := utils.GetPodResource(p)
-
-	var mem float64
-	if plugin.cfg.MemoryWeight > 0 {
-		ni, err := plugin.handle.SnapshotSharedLister().NodeInfos().Get(nodeName)
-		if err != nil || ni.Allocatable.Memory <= 0 {
-			return 0, framework.NewStatus(framework.Error, "missing memory capacity")
-		}
-		req, _ := resourcehelper.PodRequestsAndLimits(p)
-		mem = float64(ni.Requested.Memory+req.Memory().Value()) / float64(ni.Allocatable.Memory)
-	}
-	preference := p.Annotations["fgcs.example/soft-gpu-preference"]
-	score := configuredRevisionScore(nodeRes, podRes, plugin.cfg, mem, preference)
-	return score, framework.NewStatus(framework.Success)
-}
-
-func (plugin *TierBinPackingScorePlugin) ScoreExtensions() framework.ScoreExtensions {
-	return nil
-}
-
-func numFreeGpus(nodeRes simontype.NodeResource) int {
-	free := 0
-	for _, gpuMilliLeft := range nodeRes.MilliGpuLeftList {
-		if gpuMilliLeft == gpushareutils.MILLI {
-			free++
-		}
-	}
-	return free
-}
-
-func calculateTierBinPackingScore(nodeRes simontype.NodeResource, podRes simontype.PodResource) int64 {
-	var sGpu float64
-	if nodeRes.GpuNumber > 0 {
-		usedGpus := float64(nodeRes.GpuNumber - numFreeGpus(nodeRes))
-		sGpu = (usedGpus + float64(podRes.GpuNumber)) / float64(nodeRes.GpuNumber)
-	} else {
-		sGpu = 0.0
-	}
-
-	var sCpu float64
-	if nodeRes.MilliCpuCapacity > 0 {
-		usedCpu := float64(nodeRes.MilliCpuCapacity - nodeRes.MilliCpuLeft)
-		sCpu = (usedCpu + float64(podRes.MilliCpu)) / float64(nodeRes.MilliCpuCapacity)
-	} else {
-		sCpu = 0.0
-	}
-
-	var base float64
-	if podRes.GpuNumber > 0 {
-		// GPU-intensive pods: weighted bin-packing consolidation.
-		// Memory fields (0.20 weight) are currently commented out of simontype.PodResource
-		// and simontype.NodeResource in this repository. Dropping the memory term
-		// renormalizes remaining weights: 0.50/0.80 = 0.625 (GPU) and 0.30/0.80 = 0.375 (CPU).
-		base = 0.625*sGpu + 0.375*sCpu
-	} else {
-		// CPU-only pods: least-allocated (spread-first) using (1 - sCpu).
-		// Memory term omitted per type system limitation note above.
-		base = 1.0 - sCpu
-		if nodeRes.GpuNumber == 0 {
-			base = base * 1.5 // Soft bonus for CPU-only node
-		}
-	}
-
-	// Stage 2. GPU tier matching (soft multiplier)
-	podTier, podKnown := simontype.GpuTypeToTier(podRes.GpuType)
-	nodeTier, nodeKnown := simontype.GpuTypeToTier(nodeRes.GpuType)
-	mTier := simontype.TierMultiplier(podTier, nodeTier, podKnown, nodeKnown)
-
-	finalScoreVal := base * mTier
-
-	// Stage 3. Utilisation ceiling (soft penalty)
-	if math.Max(sGpu, sCpu) > 0.85 {
-		finalScoreVal *= 0.40
-	}
-
-	// Stage 4. Look-ahead anti-fragmentation (activated only for p.GpuNumber >= 4)
-	if podRes.GpuNumber >= 4 {
-		freeGpus := numFreeGpus(nodeRes)
-		r := freeGpus - podRes.GpuNumber
-		if r < 0 {
-			// Negative r means the pod doesn't fit; the framework filter should
-			// have prevented it, but guard by returning MinNodeScore.
-			return framework.MinNodeScore
-		}
-		if r == 0 {
-			finalScoreVal *= 1.15
-		} else if r%4 == 0 {
-			finalScoreVal *= 1.10
-		} else {
-			finalScoreVal *= 0.90
-		}
-	}
-
-	score := int64(math.Round(finalScoreVal * float64(framework.MaxNodeScore)))
-	if score > framework.MaxNodeScore {
-		score = framework.MaxNodeScore
-	}
-	if score < framework.MinNodeScore {
-		score = framework.MinNodeScore
-	}
-	return score
-}
-
+type TierBinPackingScorePlugin struct {  
+	handle framework.Handle  
+	cfg    *simontype.TierBinPackingPluginCfg  
+}  
+  
+var _ framework.ScorePlugin = &TierBinPackingScorePlugin{}  
+  
+func NewTierBinPackingScorePlugin(configuration runtime.Object, handle framework.Handle) (framework.Plugin, error) {  
+	var cfg *simontype.TierBinPackingPluginCfg  
+	if err := frameworkruntime.DecodeInto(configuration, &cfg); err != nil {  
+		return nil, err  
+	}  
+	if cfg == nil {  
+		cfg = &simontype.TierBinPackingPluginCfg{}  
+	}  
+	if cfg.UtilCeiling == 0 {  
+		cfg.UtilCeiling = 0.85  
+	}  
+	if cfg.CeilingPenalty == 0 {  
+		cfg.CeilingPenalty = 0.40  
+	}  
+  
+	plugin := &TierBinPackingScorePlugin{  
+		handle: handle,  
+		cfg:    cfg,  
+	}  
+	allocateGpuIdFunc[plugin.Name()] = allocateGpuIdBasedOnTierBinPacking  
+	return plugin, nil  
+}  
+  
+func (plugin *TierBinPackingScorePlugin) Name() string {  
+	return simontype.TierBinPackingScorePluginName  
+}  
+  
+func (plugin *TierBinPackingScorePlugin) Score(ctx context.Context, state *framework.CycleState, p *v1.Pod, nodeName string) (int64, *framework.Status) {  
+	nodeResPtr := utils.GetNodeResourceViaHandleAndName(plugin.handle, nodeName)  
+	if nodeResPtr == nil {  
+		return framework.MinNodeScore, framework.NewStatus(framework.Error, fmt.Sprintf("failed to get nodeRes(%s)\n", nodeName))  
+	}  
+	nodeRes := *nodeResPtr  
+	podRes := utils.GetPodResource(p)  
+  
+	score := calculateTierBinPackingScore(nodeRes, podRes, *plugin.cfg)  
+	return score, framework.NewStatus(framework.Success)  
+}  
+  
+func (plugin *TierBinPackingScorePlugin) ScoreExtensions() framework.ScoreExtensions {  
+	return nil  
+}  
+  
+func numFreeGpus(nodeRes simontype.NodeResource) int {  
+	free := 0  
+	for _, gpuMilliLeft := range nodeRes.MilliGpuLeftList {  
+		if gpuMilliLeft == gpushareutils.MILLI {  
+			free++  
+		}  
+	}  
+	return free  
+}  
+  
+func calculateTierBinPackingScore(nodeRes simontype.NodeResource, podRes simontype.PodResource, cfg simontype.TierBinPackingPluginCfg) int64 {  
+	var sGpu float64  
+	if nodeRes.GpuNumber > 0 {  
+		usedGpus := float64(nodeRes.GpuNumber - numFreeGpus(nodeRes))  
+		sGpu = (usedGpus + float64(podRes.GpuNumber)) / float64(nodeRes.GpuNumber)  
+	} else {  
+		sGpu = 0.0  
+	}  
+  
+	var sCpu float64  
+	if nodeRes.MilliCpuCapacity > 0 {  
+		usedCpu := float64(nodeRes.MilliCpuCapacity - nodeRes.MilliCpuLeft)  
+		sCpu = (usedCpu + float64(podRes.MilliCpu)) / float64(nodeRes.MilliCpuCapacity)  
+	} else {  
+		sCpu = 0.0  
+	}  
+  
+	var base float64  
+	if podRes.GpuNumber > 0 {  
+		base = 0.625*sGpu + 0.375*sCpu  
+	} else {  
+		base = 1.0 - sCpu  
+		if nodeRes.GpuNumber == 0 {  
+			base = base * 1.5  
+		}  
+	}  
+  
+	podTier, podKnown := simontype.GpuTypeToTier(podRes.GpuType)  
+	nodeTier, nodeKnown := simontype.GpuTypeToTier(nodeRes.GpuType)  
+	mTier := simontype.TierMultiplier(podTier, nodeTier, podKnown, nodeKnown)  
+  
+	finalScoreVal := base * mTier  
+  
+	// Stage 3. Utilisation ceiling (soft penalty) — now configurable  
+	if math.Max(sGpu, sCpu) > cfg.UtilCeiling {  
+		finalScoreVal *= cfg.CeilingPenalty  
+	}  
+  
+	// Stage 4. Look-ahead anti-fragmentation (activated only for p.GpuNumber >= 4)  
+	if podRes.GpuNumber >= 4 {  
+		freeGpus := numFreeGpus(nodeRes)  
+		r := freeGpus - podRes.GpuNumber  
+		if r < 0 {  
+			return framework.MinNodeScore  
+		}  
+		if r == 0 {  
+			finalScoreVal *= 1.15  
+		} else if r%4 == 0 {  
+			finalScoreVal *= 1.10  
+		} else {  
+			finalScoreVal *= 0.90  
+		}  
+	}  
+  
+	score := int64(math.Round(finalScoreVal * float64(framework.MaxNodeScore)))  
+	if score > framework.MaxNodeScore {  
+		score = framework.MaxNodeScore  
+	}  
+	if score < framework.MinNodeScore {  
+		score = framework.MinNodeScore  
+	}  
+	return score  
+}  
+  
 func allocateGpuIdBasedOnTierBinPacking(nodeRes simontype.NodeResource, podRes simontype.PodResource, _ simontype.GpuPluginCfg, _ *simontype.TargetPodList) (gpuId string) {
-	return simontype.AllocateExclusiveGpuId(nodeRes, podRes)
+	gpuId = ""
+
+	if podRes.MilliGpu < gpushareutils.MILLI { // share-gpu pod
+		var candidateGpuId = -1
+		for id, milliGpuLeft := range nodeRes.MilliGpuLeftList {
+			if milliGpuLeft >= podRes.MilliGpu {
+				if (candidateGpuId == -1) || (milliGpuLeft < nodeRes.MilliGpuLeftList[candidateGpuId]) {
+					candidateGpuId = id
+					gpuId = strconv.Itoa(id)
+				}
+			}
+		}
+	} else { // exclusive-gpu pod
+		gpuId = simontype.AllocateExclusiveGpuId(nodeRes, podRes)
+	}
+
+	return gpuId
 }

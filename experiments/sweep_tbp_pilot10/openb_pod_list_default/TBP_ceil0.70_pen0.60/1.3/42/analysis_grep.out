@@ -1,0 +1,20 @@
+
+===
+# log-cc_owdefault_dr0.0_tn1.3_ts42_if1.0_mdf40a.yaml-sc_TBP1000_deshare_gsTierBinPackingScore_mdd226.yaml.log:
+time="2026-12-29T15:12:48+06:00" level=info msg="========== Cluster Analysis Results (InitSchedule) =========="
+time="2026-12-29T15:12:48+06:00" level=info msg="Allocation Ratio:\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="    MilliCpuLeft: 76.6% (81996794/107018000)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="    Memory  : 56.1% (296399384084480/528302452244480)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="    Gpu     : 90.1% (5598/6212)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="    MilliGpu: 83.9% (5211240/6212000)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="q1_lack_both : 134.50 x 10^3 (13.44%)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="q2_lack_gpu  :  54.39 x 10^3 ( 5.44%)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="q3_satisfied :  12.91 x 10^3 ( 1.29%)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="q4_lack_cpu  : 662.88 x 10^3 (66.24%)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="xl_satisfied :   6.28 x 10^3 ( 0.63%)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="xr_lack_cpu  : 129.80 x 10^3 (12.97%)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="no_access    :   0.00 x 10^3 ( 0.00%)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg=--------------------
+time="2026-12-29T15:12:48+06:00" level=info msg="idle_gpu_milli: 1000.76 x 10^3 (100.0%)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="frag_gpu_milli: 987.85 x 10^3 (98.71%)\n"
+time="2026-12-29T15:12:48+06:00" level=info msg="=============================================="

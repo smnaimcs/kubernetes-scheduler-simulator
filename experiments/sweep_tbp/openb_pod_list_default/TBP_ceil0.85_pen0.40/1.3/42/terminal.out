@@ -1,0 +1,10 @@
+ExpDir: experiments/sweep_tbp/openb_pod_list_default/TBP_ceil0.85_pen0.40/1.3/42
+    cc: experiments/sweep_tbp/openb_pod_list_default/TBP_ceil0.85_pen0.40/1.3/42/cc_owdefault_dr0.0_tn1.3_ts42_if1.0_md60a4.yaml
+    sc: experiments/sweep_tbp/openb_pod_list_default/TBP_ceil0.85_pen0.40/1.3/42/sc_TBP1000_deshare_gsTierBinPackingScore_mdd47f.yaml
+    Ex: ./bin/simon apply --extended-resources "gpu" -f experiments/sweep_tbp/openb_pod_list_default/TBP_ceil0.85_pen0.40/1.3/42/cc_owdefault_dr0.0_tn1.3_ts42_if1.0_md60a4.yaml --default-scheduler-config experiments/sweep_tbp/openb_pod_list_default/TBP_ceil0.85_pen0.40/1.3/42/sc_TBP1000_deshare_gsTierBinPackingScore_mdd47f.yaml
+    >>: experiments/sweep_tbp/openb_pod_list_default/TBP_ceil0.85_pen0.40/1.3/42/log-cc_owdefault_dr0.0_tn1.3_ts42_if1.0_md60a4.yaml-sc_TBP1000_deshare_gsTierBinPackingScore_mdd47f.yaml.log 
+
+Failed pods: /home/smnaim/rev2/kubernetes-scheduler-simulator/experiments/sweep_tbp/openb_pod_list_default/TBP_ceil0.85_pen0.40/1.3/42/analysis_fail.out
+Log grep: /home/smnaim/rev2/kubernetes-scheduler-simulator/experiments/sweep_tbp/openb_pod_list_default/TBP_ceil0.85_pen0.40/1.3/42/analysis_grep.out
+In:  /home/smnaim/rev2/kubernetes-scheduler-simulator/experiments/sweep_tbp/openb_pod_list_default/TBP_ceil0.85_pen0.40/1.3/42 
+Out: /home/smnaim/rev2/kubernetes-scheduler-simulator/experiments/sweep_tbp/openb_pod_list_default/TBP_ceil0.85_pen0.40/1.3/42/analysis.csv
