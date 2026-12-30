@@ -30,8 +30,9 @@ SCORE_POLICY_ABBR = {
 }
 
 SCORE_PLUGINS_WITH_DIM_NORM_GPU_METHOD = [
-    "DotProductScore", # dot product
-    "FGDScore",        # FGD
+    "DotProductScore",    # dot product
+    "FGDScore",           # FGD
+    "TierBinPackingScore", # TBP (pkg/type/const.go: TierBinPackingScorePluginName)
 ]
 SCORE_PLUGINS_WITH_PRE_FILTER = [
 ]
@@ -80,6 +81,8 @@ def get_args():
                             help="Dimension extend method: merge, share, divide, extend, default: share")
     parser.add_argument("-norm", "--norm-method", dest="norm_method", type=str, default="max", 
                             help="Norm method: node, pod, max, default: max")
+    parser.add_argument("--tbp-util-ceiling", type=float, default=0.85, help="TierBinPackingScore utilisation ceiling")
+    parser.add_argument("--tbp-ceiling-penalty", type=float, default=0.40, help="TierBinPackingScore ceiling penalty multiplier")
 
     args = parser.parse_args()
     return args
@@ -261,19 +264,25 @@ def generate_scheduler_config(args, outdir):
             pc = v[0]['pluginConfig']
             ##: select the score with max weight as gpuSelMethod in Open-Gpu-Share's Reserve
             maxScoreName, maxScoreWeight = None, 0
-            for item in template['profiles'][0]['plugins']['score']['enabled']:
-                if item['weight'] > maxScoreWeight:
-                    maxScoreName = item['name']
-                    maxScoreWeight = item['weight']
-                ###: configure score plugins with the input "dimExtMethod" and "normMethod", works for SCORE_PLUGINS_WITH_DIM_NORM_GPU_METHOD
-                pc.append({'name': item['name'], 'args': {'dimExtMethod': args.dim_ext_method, 'normMethod': args.norm_method}})
+            for item in template['profiles'][0]['plugins']['score']['enabled']:  
+                if item['weight'] > maxScoreWeight:  
+                    maxScoreName = item['name']  
+                    maxScoreWeight = item['weight']  
+                if item['name'] == "TierBinPackingScore":  
+                    pc.append({'name': item['name'], 'args': {  
+                        'utilCeiling': args.tbp_util_ceiling,  
+                        'ceilingPenalty': args.tbp_ceiling_penalty,  
+                    }})  
+                else:  
+                    pc.append({'name': item['name'], 'args': {'dimExtMethod': args.dim_ext_method, 'normMethod': args.norm_method}})
             if maxScoreName in SCORE_PLUGINS_WITH_DIM_NORM_GPU_METHOD:
                 ##: if the max-weight score requires gpuSelMethod and has its own opinions on "dim_ext_method"
                 if args.dim_ext_method != "merge":
                     ###: replacing the default gpuSelMethods (best, worst, random) with the implemented score plugins (use score plugin name as key).
                     args.gpu_sel_method = maxScoreName
             ###: normMethod should be set twice: in Open-Gpu-Share and in each score plugins
-            pc.append({'name': "Open-Gpu-Share", 'args': {'gpuSelMethod': args.gpu_sel_method, 'dimExtMethod': args.dim_ext_method, 'normMethod':args.norm_method}})
+            pc.append({'name': "Open-Gpu-Share", 'args': {'gpuSelMethod': args.gpu_sel_method, 'dimExtMethod': args.dim_ext_method, 'normMethod': args.norm_method}})
+
 
     # print(template)
     content = yaml.dump(template)
